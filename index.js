@@ -7,6 +7,14 @@ async function main() {
       const dados = await resposta.json();
      const local = dados.results[0];
     console.log(local.name, local.latitude, local.longitude);
+
+    const urlClima = `https://api.open-meteo.com/v1/forecast?latitude=${local.latitude}&longitude=${local.longitude}&current=temperature_2m&daily=precipitation_probability_max&timezone=auto&forecast_days=1`;
+    const respostaClima = await fetch (urlClima);
+    const clima = await respostaClima.json();
+
+    console.log(`Temperatura agora: ${clima.current.temperature_2m} °C`);
+    console.log(`Chance de chuva hoje: ${clima.daily.precipitation_probability_max[0]}%`);
 }
 
-main();
+main(); 
+    
