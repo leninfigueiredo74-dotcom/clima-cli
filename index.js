@@ -5,6 +5,10 @@ async function main() {
     const url = "https://geocoding-api.open-meteo.com/v1/search?count=1&language=pt&name=" + encodeURIComponent(cidade);
      const resposta = await fetch(url); 
       const dados = await resposta.json();
+      if (!dados.results) {
+        console.log(`cidade "${cidade}" não encontrada.`);
+        return;
+      }
      const local = dados.results[0];
     console.log(local.name, local.latitude, local.longitude);
 
