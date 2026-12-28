@@ -10,9 +10,18 @@ Precisa do Node.js 18 ou mais novo.
 ```
 git clone https://github.com/leninfigueiredo74-dotcom/clima-cli.git
 cd clima-cli
-node index.js Botucatu
-node index.js Itapeva MG
 ```
+
+Depois, rode `node index.js` seguido da cidade:
+
+| Comando | O que faz |
+| --- | --- |
+| `node index.js` | Mostra o clima de Avaré |
+| `node index.js Botucatu` | Busca uma cidade pelo nome |
+| `node index.js Itapeva MG` | Cidade e sigla do estado |
+| `node index.js "Itapeva, Minas Gerais"` | Estado por extenso (com aspas) |
+
+Informe o estado quando houver mais de uma cidade com o mesmo nome.
 
 ## O que ele faz
 
