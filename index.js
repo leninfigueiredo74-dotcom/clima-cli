@@ -62,4 +62,7 @@ async function main() {
     console.log(`Chance de chuva hoje: ${clima.daily.precipitation_probability_max[0]}%`);
 }
 
-main();
+main().catch((erro) => {
+    console.log("Não consegui buscar o clima. Verifique sua internet.");
+    console.log(`Detalhe ${erro.message}`);
+}); 
