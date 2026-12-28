@@ -24,8 +24,18 @@ function descreverTempo(codigo){
     }
 
 async function main() {
-    const [nome, estado] = cidade.split(",").map((parte) => parte.trim());
-     const nomeEstado = estados[estado?.toUpperCase()] || estado;
+    let [nome, estado] = cidade.split(",").map((parte) => parte.trim());
+
+    const palavras = nome.split(" ");
+    const ultima = palavras.at(-1).toUpperCase();
+
+    if (!estado && palavras.length > 1 && estados[ultima]) {
+        estado = ultima;
+        nome = palavras.slice(0, -1). join (" ");
+    
+    }
+
+    const nomeEstado = estados [estado?. toUpperCase()] || estado;
 
     const url = "https://geocoding-api.open-meteo.com/v1/search?count=10&language=pt&name=" + encodeURIComponent(nome);
      const resposta = await fetch(url);
